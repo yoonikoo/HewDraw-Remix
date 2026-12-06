@@ -64,8 +64,7 @@ pub unsafe extern "C" fn attack_air_init(fighter: &mut L2CFighterCommon) -> L2CV
             if ControlModule::check_button_on(fighter.module_accessor, *CONTROL_PAD_BUTTON_JUMP) || frame < 2.0 {
                 KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_JUMP_AERIAL_MOTION_2ND);
             } else {
-                WorkModule::on_flag(fighter.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_JUMP_NO_LIMIT_ONCE);
-                KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_MOTION_FALL);
+                dj_cancel(fighter);
             }
         } else {
             WorkModule::on_flag(fighter.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_JUMP_NO_LIMIT_ONCE);
@@ -86,19 +85,19 @@ pub unsafe extern "C" fn attack_air_main(fighter: &mut L2CFighterCommon) -> L2CV
 // FIGHTER_TRAIL_STATUS_KIND_ATTACK_AIR_N //
 
 unsafe extern "C" fn attack_air_n_change_motion(fighter: &mut L2CFighterCommon) -> L2CValue {
-    let mut const_arg: LuaConst;
-    let mut int_arg: i64;
+    let mut const_arg;
+    let mut int_arg;
     let combo_count = ComboModule::count(fighter.module_accessor);
     if combo_count != 1 {
         if combo_count != 2 {
-            int_arg = hash40("attack_air_n3") as i64;
+            int_arg = hash40("attack_air_n3");
             const_arg = FIGHTER_LOG_ATTACK_KIND_ADDITIONS_ATTACK_02;
             MotionModule::enable_remove_2nd_change_motion(fighter.module_accessor, false);
             MotionModule::change_motion(fighter.module_accessor, Hash40::new("attack_air_n3"), 0.0, 1.0, false, 0.0, false, false);
             MotionModule::enable_remove_2nd_change_motion(fighter.module_accessor, true);
         }
         else {
-            int_arg = hash40("attack_air_n2") as i64;
+            int_arg = hash40("attack_air_n2");
             const_arg = FIGHTER_LOG_ATTACK_KIND_ADDITIONS_ATTACK_01;
             MotionModule::enable_remove_2nd_change_motion(fighter.module_accessor, false);
             MotionModule::change_motion(fighter.module_accessor, Hash40::new("attack_air_n2"), 0.0, 1.0, false, 0.0, false, false);
@@ -106,7 +105,7 @@ unsafe extern "C" fn attack_air_n_change_motion(fighter: &mut L2CFighterCommon) 
         }
     }
     else {
-        int_arg = hash40("attack_air_n") as i64;
+        int_arg = hash40("attack_air_n");
         const_arg = FIGHTER_LOG_ATTACK_KIND_ATTACK_AIR_N;
         MotionModule::change_motion(fighter.module_accessor, Hash40::new("attack_air_n"), 0.0, 1.0, false, 0.0, false, false);
     }
@@ -141,8 +140,7 @@ unsafe extern "C" fn sub_attack_air_n(fighter: &mut L2CFighterCommon) {
         if ControlModule::check_button_on(fighter.module_accessor, *CONTROL_PAD_BUTTON_JUMP) || frame < 2.0 {
             KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_JUMP_AERIAL_MOTION_2ND);
         } else {
-            WorkModule::on_flag(fighter.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_JUMP_NO_LIMIT_ONCE);
-            KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_MOTION_FALL);
+            dj_cancel(fighter);
         }
     } else {
         WorkModule::on_flag(fighter.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_JUMP_NO_LIMIT_ONCE);
@@ -173,19 +171,19 @@ pub unsafe extern "C" fn attack_air_n_init(fighter: &mut L2CFighterCommon) -> L2
 // FIGHTER_TRAIL_STATUS_KIND_ATTACK_AIR_F //
 
 unsafe extern "C" fn attack_air_f_change_motion(fighter: &mut L2CFighterCommon) -> L2CValue {
-    let mut const_arg: LuaConst;
-    let mut int_arg: i64;
+    let mut const_arg;
+    let mut int_arg;
     let combo_count = ComboModule::count(fighter.module_accessor);
     if combo_count != 1 {
         if combo_count != 2 {
-            int_arg = hash40("attack_air_f3") as i64;
+            int_arg = hash40("attack_air_f3");
             const_arg = FIGHTER_LOG_ATTACK_KIND_ATTACK_AIR_F3;
             MotionModule::enable_remove_2nd_change_motion(fighter.module_accessor, false);
             MotionModule::change_motion(fighter.module_accessor, Hash40::new("attack_air_n3"), 0.0, 1.0, false, 0.0, false, false);
             MotionModule::enable_remove_2nd_change_motion(fighter.module_accessor, true);
         }
         else {
-            int_arg = hash40("attack_air_f2") as i64;
+            int_arg = hash40("attack_air_f2");
             const_arg = FIGHTER_LOG_ATTACK_KIND_ATTACK_AIR_F2;
             MotionModule::enable_remove_2nd_change_motion(fighter.module_accessor, false);
             MotionModule::change_motion(fighter.module_accessor, Hash40::new("attack_air_n2"), 0.0, 1.0, false, 0.0, false, false);
@@ -193,7 +191,7 @@ unsafe extern "C" fn attack_air_f_change_motion(fighter: &mut L2CFighterCommon) 
         }
     }
     else {
-        int_arg = hash40("attack_air_f") as i64;
+        int_arg = hash40("attack_air_f");
         const_arg = FIGHTER_LOG_ATTACK_KIND_ATTACK_AIR_F;
         MotionModule::change_motion(fighter.module_accessor, Hash40::new("attack_air_n"), 0.0, 1.0, false, 0.0, false, false);
     }
@@ -228,8 +226,7 @@ unsafe extern "C" fn sub_attack_air_f(fighter: &mut L2CFighterCommon) {
         if ControlModule::check_button_on(fighter.module_accessor, *CONTROL_PAD_BUTTON_JUMP) || frame < 2.0 {
             KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_JUMP_AERIAL_MOTION_2ND);
         } else {
-            WorkModule::on_flag(fighter.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_JUMP_NO_LIMIT_ONCE);
-            KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_MOTION_FALL);
+            dj_cancel(fighter);
         }
     } else {
         WorkModule::on_flag(fighter.module_accessor, *FIGHTER_INSTANCE_WORK_ID_FLAG_JUMP_NO_LIMIT_ONCE);
@@ -255,6 +252,18 @@ pub unsafe extern "C" fn attack_air_f_init(fighter: &mut L2CFighterCommon) -> L2
         fighter.clear_lua_stack();
     }
     0.into()
+}
+
+unsafe fn dj_cancel(fighter: &mut L2CFighterCommon) {
+    fighter.on_flag(*FIGHTER_INSTANCE_WORK_ID_FLAG_JUMP_NO_LIMIT_ONCE);
+    let lr = fighter.lr();
+    let speed_x = KineticModule::get_sum_speed_x(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_ALL);
+    let speed_y = KineticModule::get_sum_speed_y(fighter.module_accessor, *KINETIC_ENERGY_RESERVE_ATTRIBUTE_ALL);
+    let djc_limit_speed = ParamModule::get_float(fighter.battle_object, ParamType::Common, "djc_limit_speed");
+    sv_kinetic_energy!(reset_energy, fighter, FIGHTER_KINETIC_ENERGY_ID_MOTION, ENERGY_MOTION_RESET_TYPE_AIR_TRANS_2ND, 0.0, 0.0, 0.0, 0.0, 0.0);
+    KineticModule::change_kinetic(fighter.module_accessor, *FIGHTER_KINETIC_TYPE_MOTION_FALL);
+    sv_kinetic_energy!(set_speed, fighter, FIGHTER_KINETIC_ENERGY_ID_CONTROL, speed_x, 0.0);
+    sv_kinetic_energy!(set_speed, fighter, FIGHTER_KINETIC_ENERGY_ID_GRAVITY, speed_y.clamp(-djc_limit_speed, djc_limit_speed));
 }
 
 pub fn install(agent: &mut Agent) {

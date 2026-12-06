@@ -1,13 +1,15 @@
 #![deny(deprecated)]
 #![allow(unused)]
 #![allow(non_snake_case)]
-#![feature(repr_simd)]
+// #![feature(repr_simd)]
 #![feature(simd_ffi)]
 
 pub mod acmd;
 
 pub mod opff;
 pub mod status;
+
+mod vtable;
 
 pub mod ironball;
 
@@ -50,6 +52,8 @@ pub fn install() {
     opff::install(agent);
     status::install(agent);
     agent.install();
+
+    vtable::install();
 
     ironball::install();
 }
